@@ -1,0 +1,27 @@
+import ipaddress
+url = input("Enter a URL:").strip()
+
+#Check URL format
+if url.startswith("http://") or url.startswith("https://"):
+        print("This is a valid URL.")
+else:
+        print("This is not a valid URL.")
+#Check for IP address
+try:
+    ipaddress.ip_address(url.split("/")[2])
+    print("WARNING: URL uses an ipaddress instead of a domain.")
+except ValueError:
+    pass
+#Check for suspicious words
+suspicious_keywords = ["login", "verify", "update", "account", "secure", "banking"]
+if any(keyword in url for keyword in suspicious_keywords):
+    print("Warning: This URL may be a phishing attempt.")
+#Check for numbers
+if any(char.isdigit() for char in url):
+    print("Warning: This URL contains numbers, which may indicate a phishing attempt.")
+#Check URL length 
+if len(url) > 70:
+    print("Warning: This URL is unusually long, which may indicate a phishing attempt.")
+#Check for suspicious symbols 
+if "@" in url:
+    print("Warning: This URL contains an '@' symbol, which may indicate a phishing attempt.")
